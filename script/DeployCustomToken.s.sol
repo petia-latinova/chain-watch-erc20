@@ -8,7 +8,6 @@ import {ChainWatchCustomERC20} from "../src/ChainWatchCustomERC20.sol";
 address constant SERVICE_WALLET = 0x047012d0BEed73E5efA757274d327915cD1522f8;
 
 contract DeployCustomTokenScript is Script {
-    
     function run() public returns (ChainWatchCustomERC20 myToken) {
         // Start broadcasting transactions using the deployer's private key
         vm.startBroadcast();

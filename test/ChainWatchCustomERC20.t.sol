@@ -13,15 +13,15 @@ contract ChainWatchCustomERC20Test is Test {
     address public OWNER;
     address public ALICE = vm.addr(1); // Non-owner
     address public BOB = vm.addr(2);
-    
+
     // FIX: Define the custom error interface that OpenZeppelin's Ownable contract uses
-    error OwnableUnauthorizedAccount(address account); 
+    error OwnableUnauthorizedAccount(address account);
 
     // Initial setup before each test
     function setUp() public {
         // Sets the test contract address as the owner for simplicity
-        OWNER = address(this); 
-        
+        OWNER = address(this);
+
         // Deploy the contract, passing the OWNER's address to the constructor
         token = new ChainWatchCustomERC20(OWNER);
     }
@@ -40,29 +40,26 @@ contract ChainWatchCustomERC20Test is Test {
 
         // Alice (non-owner) attempts to mint tokens to herself.
         vm.prank(ALICE);
-        
-        // FIX: Expect the transaction to revert with the custom error selector 
+
+        // Expect the transaction to revert with the custom error selector
         // provided by OpenZeppelin's Ownable contract, encoding the non-owner's address (ALICE).
-        vm.expectRevert(abi.encodeWithSelector(
-            OwnableUnauthorizedAccount.selector, 
-            ALICE
-        ));
-        
+        vm.expectRevert(abi.encodeWithSelector(OwnableUnauthorizedAccount.selector, ALICE));
+
         token.mint(ALICE, amount);
     }
 
     // --- TEST 3: Owner Successfully Mints ---
     function testMint_Success() public {
         uint256 amount = 50 * 10 ** 18; // 50 tokens
-        
+
         // Initial state check
         assertEq(token.totalSupply(), 0, "Initial supply should be zero.");
         assertEq(token.balanceOf(BOB), 0, "Initial Bob balance should be zero.");
-        
+
         // Owner calls mint
         vm.prank(OWNER);
         token.mint(BOB, amount);
-        
+
         // Final state checks
         assertEq(token.totalSupply(), amount, "Total supply should match minted amount.");
         assertEq(token.balanceOf(BOB), amount, "Bob's balance should match minted amount.");
@@ -76,11 +73,11 @@ contract ChainWatchCustomERC20Test is Test {
         // 1. Owner mints initial supply to themselves
         vm.prank(OWNER);
         token.mint(OWNER, initialMint);
-        
+
         // 2. Owner transfers tokens to Alice
         vm.prank(OWNER);
         token.transfer(ALICE, transferAmount);
-        
+
         // Final state checks
         assertEq(token.balanceOf(OWNER), initialMint - transferAmount, "Owner balance reduced.");
         assertEq(token.balanceOf(ALICE), transferAmount, "Alice balance increased.");

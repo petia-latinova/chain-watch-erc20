@@ -5,12 +5,9 @@ import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
 
 contract ChainWatchCustomERC20 is ERC20, Ownable {
-    uint8 private constant DECIMALS = 18; 
+    uint8 private constant DECIMALS = 18;
 
-    constructor(address initialOwner)
-        ERC20("Chain Watch Custom Token", "CW-ERC20")
-        Ownable(initialOwner)
-    {}
+    constructor(address initialOwner) ERC20("Chain Watch Custom Token", "CW-ERC20") Ownable(initialOwner) {}
 
     function mint(address to, uint256 amount) public onlyOwner {
         _mint(to, amount);
